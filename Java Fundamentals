@@ -1,0 +1,789 @@
+MINI PROJECTS:-
+
+1. Employe Information - Input & Display :
+
+public class Project1 {
+
+    // Employee class to hold employee details
+    static class Employee {
+        int empNo;
+        String empName;
+        String joinDate;
+        char desigCode;
+        String department;
+        int basic;
+        int hra;
+        int it; // Income Tax
+
+        public Employee(int empNo, String empName, String joinDate, char desigCode, String department, int basic, int hra, int it) {
+            this.empNo = empNo;
+            this.empName = empName;
+            this.joinDate = joinDate;
+            this.desigCode = desigCode;
+            this.department = department;
+            this.basic = basic;
+            this.hra = hra;
+            this.it = it;
+        }
+    }
+
+    // Get Designation based on Designation Code
+    public static String getDesignation(char code) {
+        switch (code) {
+            case 'e': return "Engineer";
+            case 'c': return "Consultant";
+            case 'k': return "Clerk";
+            case 'r': return "Receptionist";
+            case 'm': return "Manager";
+            default: return "Unknown";
+        }
+    }
+
+    // Get DA (Dearness Allowance) based on Designation Code
+    public static int getDA(char code) {
+        switch (code) {
+            case 'e': return 20000;
+            case 'c': return 32000;
+            case 'k': return 12000;
+            case 'r': return 15000;
+            case 'm': return 40000;
+            default: return 0;
+        }
+    }
+
+    public static void main(String[] args) {
+        if (args.length != 1) {
+            System.out.println("Please provide the Employee ID as a command line argument.");
+            return;
+        }
+
+        int inputEmpId = Integer.parseInt(args[0]);
+
+        // Initializing employee data
+        Employee[] employees = {
+            new Employee(1001, "Ashish", "01/04/2009", 'e', "R&D", 20000, 8000, 3000),
+            new Employee(1002, "Sushma", "23/08/2012", 'c', "PM", 30000, 12000, 9000),
+            new Employee(1003, "Rahul", "12/11/2008", 'k', "Acct", 10000, 8000, 1000),
+            new Employee(1004, "Chahat", "29/01/2013", 'r', "Front Desk", 12000, 6000, 2000),
+            new Employee(1005, "Ranjan", "16/07/2005", 'm', "Engg", 50000, 20000, 20000),
+            new Employee(1006, "Suman", "01/01/2000", 'e', "Manufacturing", 23000, 9000, 4400),
+            new Employee(1007, "Tanmay", "12/06/2006", 'c', "PM", 29000, 12000, 10000)
+        };
+
+        boolean found = false;
+
+        for (Employee emp : employees) {
+            if (emp.empNo == inputEmpId) {
+                found = true;
+
+                String designation = getDesignation(emp.desigCode);
+                int da = getDA(emp.desigCode);
+                int salary = emp.basic + emp.hra + da - emp.it;
+
+                // Output
+                System.out.println("Emp No.\tEmp Name\tDepartment\tDesignation\tSalary");
+                System.out.println(emp.empNo + "\t" + emp.empName + "\t\t" + emp.department + "\t\t" + designation + "\t" + salary);
+                break;
+            }
+        }
+
+        if (!found) {
+            System.out.println("There is no employee with empid: " + inputEmpId);
+        }
+    }
+}
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+ASSIGNMENTS:-
+
+*** Language Basics ***
+
+1. Write a Program that accepts two Strings as command line arguments and generate the output in the required format. 
+
+Example1)
+If the two command line arguments are Wipro and Bangalore then the output generated should be Wipro Technologies Bangalore.
+
+Example2)
+If the command line arguments are ABC and Mumbai then the output generated should be ABC Technologies Mumbai 
+
+[Note: It is mandatory to pass two arguments in command line]
+
+Code -
+
+public class CompanyInfo {
+    public static void main(String[] args) {
+        // Check if exactly 2 arguments are passed
+        if (args.length != 2) {
+            System.out.println("Error: Please provide exactly two command line arguments.");
+            System.out.println("Usage: java CompanyInfo <CompanyName> <Location>");
+            return;
+        }
+
+        // Extract arguments
+        String companyName = args[0];
+        String location = args[1];
+
+        // Format and display output
+        System.out.println(companyName + " Technologies " + location);
+    }
+}
+
+2. Write a Program to accept a String as a command line argument and print a Welcome message as given below.
+
+Example1)
+C:\> java Sample John
+O/P Expected : Welcome John
+
+Code -
+
+public class Sample {
+    public static void main(String[] args) {
+        // Check if exactly one argument is passed
+        if (args.length != 1) {
+            System.out.println("Error: Please provide exactly one command line argument.");
+            System.out.println("Usage: java Sample <Name>");
+            return;
+        }
+
+        // Extract the name from the argument
+        String name = args[0];
+
+        // Print the welcome message
+        System.out.println("Welcome " + name);
+    }
+}
+
+3. Write a Program to accept two integers as command line arguments and print the sum of the two numbers
+
+Example1)
+C:\>java Sample 10 20
+O/P Expected : The sum of 10 and 20 is 30
+
+Code -
+
+public class Sample {
+    public static void main(String[] args) {
+        // Check if exactly two arguments are passed
+        if (args.length != 2) {
+            System.out.println("Error: Please provide exactly two integer arguments.");
+            System.out.println("Usage: java Sample <num1> <num2>");
+            return;
+        }
+
+        try {
+            // Parse command-line arguments to integers
+            int num1 = Integer.parseInt(args[0]);
+            int num2 = Integer.parseInt(args[1]);
+
+            // Calculate sum
+            int sum = num1 + num2;
+
+            // Print result
+            System.out.println("The sum of " + num1 + " and " + num2 + " is " + sum);
+        } catch (NumberFormatException e) {
+            System.out.println("Error: Please make sure both arguments are valid integers.");
+        }
+    }
+}
+
+*** Flow Control Statements ***
+
+1. A) Write a program to check if a given integer number is Positive, Negative, or Zero. 
+
+B) Given two non-negative int values, print true if they have the same last digit, such as with 27 and 57. 
+
+     lastDigit(7, 17) → true
+     lastDigit(6, 17) → false
+     lastDigit(3, 113) → true
+
+Code -
+
+A) import java.util.Scanner;
+
+public class NumberCheck {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Enter an integer number: ");
+        int number = scanner.nextInt();
+
+        if (number > 0) {
+            System.out.println("The number is Positive.");
+        } else if (number < 0) {
+            System.out.println("The number is Negative.");
+        } else {
+            System.out.println("The number is Zero.");
+        }
+
+        scanner.close();
+    }
+}
+
+B) import java.util.Scanner;
+
+public class LastDigit {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Enter the first non-negative integer: ");
+        int num1 = scanner.nextInt();
+
+        System.out.print("Enter the second non-negative integer: ");
+        int num2 = scanner.nextInt();
+
+        if (num1 < 0 || num2 < 0) {
+            System.out.println("Error: Both numbers must be non-negative.");
+        } else {
+            boolean result = (num1 % 10) == (num2 % 10);
+            System.out.println("Do they have the same last digit? " + result);
+        }
+
+        scanner.close();
+    }
+}
+
+2. Write a program to check if a given integer number is odd or even.
+
+Code -
+
+import java.util.Scanner;
+
+public class OddEvenCheck {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        // Ask the user to enter an integer
+        System.out.print("Enter an integer number: ");
+        int number = scanner.nextInt();
+
+        // Check if the number is even or odd using modulo operator
+        if (number % 2 == 0) {
+            System.out.println("The number is Even.");
+        } else {
+            System.out.println("The number is Odd.");
+        }
+
+        scanner.close();
+    }
+}
+
+3. Write a program to check if the program has received command line arguments or not.
+
+If the program has not received arguments then print "No Values", else print all the values in a single line separated by ,(comma)
+
+Example1) java Example
+O/P: No values
+
+Example2) java Example Mumbai Bangalore
+O/P: Mumbai,Bangalore
+
+[Hint: You can use length property of an array to check its length]
+
+Code -
+
+public class Example {
+    public static void main(String[] args) {
+        // Check if arguments are passed
+        if (args.length == 0) {
+            System.out.println("No values");
+        } else {
+            // Print all values separated by commas
+            for (int i = 0; i < args.length; i++) {
+                System.out.print(args[i]);
+                // Print comma after each value except the last
+                if (i < args.length - 1) {
+                    System.out.print(",");
+                }
+            }
+        }
+    }
+}
+
+4. Initialize two character variables in a program and display the characters in alphabetical order.
+
+Example1) if the first character is 's' and second character is 'e' then the output should be  e,s
+
+Example2) if the first character is 'a' and second character is 'e', then the output should be a,e
+
+Code -
+
+public class AlphabeticalOrder {
+    public static void main(String[] args) {
+        // Initialize two character variables
+        char ch1 = 's';
+        char ch2 = 'e';
+
+        // Compare characters and print in alphabetical order
+        if (ch1 < ch2) {
+            System.out.println(ch1 + "," + ch2);
+        } else {
+            System.out.println(ch2 + "," + ch1);
+        }
+    }
+}
+
+5. Initialize a character variable in a program and 
+
+print 'Alphabhet' if the initialized value is an alphabhet, 
+
+print 'Digit' if the initialized value is a number, and 
+
+print 'Special Character', if the initialized value is anything else.
+
+Code -
+
+public class CharTypeCheck {
+    public static void main(String[] args) {
+        // Initialize a character variable
+        char ch = '#';  // You can change this value to test different inputs
+
+        // Check and print type
+        if ((ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z')) {
+            System.out.println("Alphabet");
+        } else if (ch >= '0' && ch <= '9') {
+            System.out.println("Digit");
+        } else {
+            System.out.println("Special Character");
+        }
+    }
+}
+
+6. Write a program to accept gender ("Male" or "Female") and age from command line arguments and print the percentage of interest based on the given conditions.
+
+If the gender is 'Female' and age is between 1 and 58, the percentage of interest is 8.2%.
+
+If the gender is 'Female' and age is between 59 and 100, the percentage of interest is 9.2%.
+
+If the gender is 'Male' and age is between 1 and 58, the percentage of interest is 8.4%.
+
+If the gender is 'Male' and age is between 59 and 100, the percentage of interest is 10.5%.
+
+Code -
+
+public class InterestCalculator {
+    public static void main(String[] args) {
+        // Check if two arguments are passed
+        if (args.length != 2) {
+            System.out.println("Error: Please provide exactly two arguments - Gender and Age.");
+            System.out.println("Usage: java InterestCalculator <Gender> <Age>");
+            return;
+        }
+
+        // Extract command-line arguments
+        String gender = args[0];
+        int age;
+
+        // Try to parse age
+        try {
+            age = Integer.parseInt(args[1]);
+        } catch (NumberFormatException e) {
+            System.out.println("Error: Age must be a valid integer.");
+            return;
+        }
+
+        // Check and display interest percentage
+        if (gender.equalsIgnoreCase("Female")) {
+            if (age >= 1 && age <= 58) {
+                System.out.println("Interest Rate: 8.2%");
+            } else if (age >= 59 && age <= 100) {
+                System.out.println("Interest Rate: 9.2%");
+            } else {
+                System.out.println("Invalid age. Age must be between 1 and 100.");
+            }
+        } else if (gender.equalsIgnoreCase("Male")) {
+            if (age >= 1 && age <= 58) {
+                System.out.println("Interest Rate: 8.4%");
+            } else if (age >= 59 && age <= 100) {
+                System.out.println("Interest Rate: 10.5%");
+            } else {
+                System.out.println("Invalid age. Age must be between 1 and 100.");
+            }
+        } else {
+            System.out.println("Invalid gender. Please enter 'Male' or 'Female'.");
+        }
+    }
+}
+
+7. Initialize a character variable with an alphabhet in a program.
+
+If the character value is in lowercase, the output should be displayed in uppercase in the following format.
+
+Example1)
+i/p:a
+o/p:a->A
+
+If the character value is in uppercase, the output should be displayed in lowercase in the following format.
+
+Example2)
+i/p:A
+o/p:A->a
+
+Code -
+
+public class CharCaseConverter {
+    public static void main(String[] args) {
+        // Initialize the character variable
+        char ch = 'a';  // You can change this to test, e.g., 'A'
+
+        if (ch >= 'a' && ch <= 'z') {
+            // Lowercase to uppercase
+            char upper = (char) (ch - 'a' + 'A');
+            System.out.println(ch + "->" + upper);
+        } else if (ch >= 'A' && ch <= 'Z') {
+            // Uppercase to lowercase
+            char lower = (char) (ch - 'A' + 'a');
+            System.out.println(ch + "->" + lower);
+        } else {
+            System.out.println("Character is not an alphabet.");
+        }
+    }
+}
+
+8. Write a program to receive a color code from the user (an Alphabhet). 
+
+The program should then print the color name, based on the color code given. 
+
+The following are the color codes and their corresponding color names.
+R->Red, B->Blue, G->Green, O->Orange, Y->Yellow, W->White. 
+
+If color code provided by the user is not valid then print "Invalid Code".
+
+Code -
+
+import java.util.Scanner;
+
+public class ColorCode {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Enter a color code (R, B, G, O, Y, W): ");
+        char code = scanner.next().toUpperCase().charAt(0);  // Convert input to uppercase
+
+        switch (code) {
+            case 'R':
+                System.out.println("Red");
+                break;
+            case 'B':
+                System.out.println("Blue");
+                break;
+            case 'G':
+                System.out.println("Green");
+                break;
+            case 'O':
+                System.out.println("Orange");
+                break;
+            case 'Y':
+                System.out.println("Yellow");
+                break;
+            case 'W':
+                System.out.println("White");
+                break;
+            default:
+                System.out.println("Invalid Code");
+                break;
+        }
+
+        scanner.close();
+    }
+}
+
+9. Write a program to receive a number and print the corresponding month name.
+
+Example1)
+
+C:\>java Sample 12
+
+O/P Expected : December
+
+Example2)
+
+C:\>java Sample 
+
+O/P Expected : Please enter the month in numbers
+
+Example3)
+
+C:\>java Sample 15
+
+O/P Expected : Invalid month
+
+Code -
+
+public class Sample {
+    public static void main(String[] args) {
+        // Check if an argument is provided
+        if (args.length == 0) {
+            System.out.println("Please enter the month in numbers");
+            return;
+        }
+
+        int month;
+        try {
+            month = Integer.parseInt(args[0]);
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid month");
+            return;
+        }
+
+        String monthName;
+
+        switch (month) {
+            case 1:  monthName = "January";   break;
+            case 2:  monthName = "February";  break;
+            case 3:  monthName = "March";     break;
+            case 4:  monthName = "April";     break;
+            case 5:  monthName = "May";       break;
+            case 6:  monthName = "June";      break;
+            case 7:  monthName = "July";      break;
+            case 8:  monthName = "August";    break;
+            case 9:  monthName = "September"; break;
+            case 10: monthName = "October";   break;
+            case 11: monthName = "November";  break;
+            case 12: monthName = "December";  break;
+            default:
+                System.out.println("Invalid month");
+                return;
+        }
+
+        System.out.println(monthName);
+    }
+}
+
+10. Write a program to print numbers from 1 to 10 in a single row with one tab space.
+
+Code -
+
+public class PrintNumbers {
+    public static void main(String[] args) {
+        for (int i = 1; i <= 10; i++) {
+            System.out.print(i + "\t");
+        }
+    }
+}
+
+11. Write a program to print even numbers between 23 and 57. Each number should be printed in a separate row.
+
+Code -
+
+public class EvenNumbers {
+    public static void main(String[] args) {
+        for (int i = 24; i <= 57; i++) { // Start from 24 since 23 is odd
+            if (i % 2 == 0) {
+                System.out.println(i);
+            }
+        }
+    }
+}
+
+12. Write a program to check if a given number is prime or not.
+
+Code -
+
+import java.util.Scanner;
+
+public class PrimeCheck {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Enter a number: ");
+        int num = scanner.nextInt();
+        
+        if (num <= 1) {
+            System.out.println(num + " is not a prime number.");
+            return;
+        }
+        
+        boolean isPrime = true;
+        for (int i = 2; i <= Math.sqrt(num); i++) {
+            if (num % i == 0) {
+                isPrime = false;
+                break;
+            }
+        }
+        
+        if (isPrime) {
+            System.out.println(num + " is a prime number.");
+        } else {
+            System.out.println(num + " is not a prime number.");
+        }
+        
+        scanner.close();
+    }
+}
+
+13. Write a program to print prime numbers between 10 and 99.
+
+Code -
+
+public class PrimeNumbers {
+    public static void main(String[] args) {
+        for (int num = 10; num <= 99; num++) {
+            if (isPrime(num)) {
+                System.out.println(num);
+            }
+        }
+    }
+
+    // Method to check if a number is prime
+    public static boolean isPrime(int number) {
+        if (number <= 1) return false;
+        for (int i = 2; i <= Math.sqrt(number); i++) {
+            if (number % i == 0) return false;
+        }
+        return true;
+    }
+}
+
+14. Write a program to print the sum of all the digits of a given number.
+
+Example1) 
+I/P:1234
+O/P:10
+
+Code -
+
+import java.util.Scanner;
+
+public class SumOfDigits {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Enter a number: ");
+        int num = scanner.nextInt();
+
+        int sum = 0;
+        int temp = Math.abs(num); // handle negative numbers
+
+        while (temp > 0) {
+            sum += temp % 10;  // add last digit
+            temp /= 10;        // remove last digit
+        }
+
+        System.out.println("Sum of digits: " + sum);
+
+        scanner.close();
+    }
+}
+
+15. Write a program to print * in Floyds format (using for and while loop)
+*
+*  *
+*  *   *
+
+Example1)
+C:\>java Sample 
+O/P: Please enter an integer number
+
+Example2)
+C:\>java Sample 3
+O/P :
+*
+*  * 
+*  *  *
+
+Code -
+
+public class Sample {
+    public static void main(String[] args) {
+        // Check if argument is passed
+        if (args.length == 0) {
+            System.out.println("Please enter an integer number");
+            return;
+        }
+
+        int n;
+        try {
+            n = Integer.parseInt(args[0]);
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid number");
+            return;
+        }
+
+        // Using for loop
+        System.out.println("Using for loop:");
+        for (int i = 1; i <= n; i++) {
+            for (int j = 1; j <= i; j++) {
+                System.out.print("* ");
+            }
+            System.out.println();
+        }
+
+        // Using while loop
+        System.out.println("\nUsing while loop:");
+        int i = 1;
+        while (i <= n) {
+            int j = 1;
+            while (j <= i) {
+                System.out.print("* ");
+                j++;
+            }
+            System.out.println();
+            i++;
+        }
+    }
+}
+
+16. Write a program to reverse a given number and print
+
+Example1)
+I/P: 1234
+O/P:4321
+
+Example2)
+I/P:1004
+O/P:4001
+
+Code -
+
+import java.util.Scanner;
+
+public class ReverseNumber {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Enter a number: ");
+        int num = scanner.nextInt();
+        int reversed = 0;
+        int temp = num;
+
+        while (temp != 0) {
+            int digit = temp % 10;
+            reversed = reversed * 10 + digit;
+            temp /= 10;
+        }
+
+        System.out.println("Reversed number: " + reversed);
+        scanner.close();
+    }
+}
+
+17. Write a Java program to find if the given number is palindrome or not
+
+Example1)
+C:\>java Sample 110011
+O/P: 110011 is a palindrome
+
+Example2)
+C:\>java Sample 1234
+O/P: 1234 is not a palindrome
+
+Code -
+
+public class Sample {
+    public static void main(String[] args) {
+        // Check if argument is passed
+        if (args.length == 0) {
+            System.out.println("Please enter a number");
+            return;
+        }
+
+        String numStr = args[0];
+        String reversedStr = new StringBuilder(numStr).reverse().toString();
+
+        if (numStr.equals(reversedStr)) {
+            System.out.println(numStr + " is a palindrome");
+        } else {
+            System.out.println(numStr + " is not a palindrome");
+        }
+    }
+}
